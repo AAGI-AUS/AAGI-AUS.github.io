@@ -1,14 +1,31 @@
 project:
   type: website
+  resources:
+    - assets/*
 
 website:
-  title: "AAGI"
-  navbar:
-    left:
-      - href: index.qmd
-        text: Home
-
+  title: "AAGI - Analytics for the Australian Grains Industry"
+  reader-mode: true
+  repo-url: https://github.com/AAGI-AUS/AAGI-AUS.github.io
+  repo-actions: [edit, issue]
+  margin-header: |
+    ![](/demos/assets/aagi-logo.svg)
+  body-footer: |
+    ![](/demos/assets/Partners.svg)
+  sidebar:
+    style: "floating"
+    search: true
+    tools:
+      - icon: github
+        href: https://github.com/AAGI-AUS/AAGI-AUS.github.io
+    contents:
+      - text: "Home"
+        file: index.qmd
+      - section: "New Section Here"
+        contents:
 format:
   html:
-    theme: cosmo
     toc: true
+    theme:
+      - none
+      - _extensions/aagi/revealjs/aagi.scss
