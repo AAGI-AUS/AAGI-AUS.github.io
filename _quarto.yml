@@ -30,5 +30,4 @@ format:
   html:
     toc: true
     theme:
-      - none
-      - _extensions/aagi/revealjs/aagi.scss
+      - aagi.scss
