@@ -5,16 +5,16 @@ project:
 
 website:
   navbar:
-    logo: docs/_extensions/AAGI-AUS/AAGIQuarto/assets/logos/aagi-logo.png
-  favicon: docs/_extensions/AAGI-AUS/AAGIQuarto/assets/logos/favicon.ico
+    logo: docs/_extensions/AAGI-AUS/AAGIQuarto/assets/aagi-logo.png
+  favicon: docs/_extensions/AAGI-AUS/AAGIQuarto/assets/favicon.ico
   title: "AAGI - Analytics for the Australian Grains Industry"
   reader-mode: true
   repo-url: https://github.com/AAGI-AUS/AAGI-AUS.github.io
   repo-actions: [edit, issue]
   margin-header: |
-    ![](docs/_extensions/AAGI-AUS/aagi/assets/logos/aagi-logo.svg)
+    ![](docs/_extensions/AAGI-AUS/aagi/assets/aagi-logo.svg)
   body-footer: |
-    ![](docs/_extensions/AAGI-AUS/aagi/assets/logos/aagi-logo.svg/Partners.svg)
+    ![](docs/_extensions/AAGI-AUS/aagi/assets/aagi-logo.svg/Partners.svg)
   sidebar:
     style: "floating"
     search: true
