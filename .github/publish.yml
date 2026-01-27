@@ -1,3 +1,5 @@
+name: aagi-website (Pages via Actions)
+
 on:
   push:
     branches: [main]
@@ -5,20 +7,26 @@ on:
     types: [published]
   workflow_dispatch: {}
 
-name: aagi-website
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  demo-page:
+  build:
     runs-on: ubuntu-latest
-    concurrency:
-      group: quarto-publish-${{ github.ref }}
-    permissions:
-      contents: write
 
     steps:
-      - name: Check out repository
+      - name: Check out
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
+      # R for knitr engine (if you use R in QMDs)
       - name: Setup R
         uses: r-lib/actions/setup-r@v2
 
@@ -32,12 +40,14 @@ jobs:
             any::xml2
             any::ggplot2
 
+      # Optional fonts (only if you really need Arial on the runner)
       - name: Install ms-corefonts (optional)
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
           sudo apt-get update
           echo ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true | sudo debconf-set-selections
           sudo apt-get install -y ttf-mscorefonts-installer
-
       - name: Update font cache
         run: sudo fc-cache -fv
 
@@ -45,13 +55,30 @@ jobs:
         uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: release
-          tinytex: true
+          tinytex: true # only needed if you render PDFs
 
-      - name: Add extension directly into demos
+      # (Optional) install a Quarto extension into this project
+      - name: Add Quarto extension
         run: quarto add AAGI-AUS/AAGIQuarto --no-prompt
 
-      - name: Publish to GitHub Pages (render + push)
-        uses: quarto-dev/quarto-actions/publish@v2
+      - name: Render site
+        run: |
+          quarto render .
+          test -d "_site" && ls -la _site || (echo "ERROR: _site not found" && exit 1)
+
+      - name: Upload artifact for Pages
+        uses: actions/upload-pages-artifact@v3
         with:
-          target: gh-pages
-          path: .
+          path: _site
+
+  deploy:
+    # Only run after a successful build upload
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
