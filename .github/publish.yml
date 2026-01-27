@@ -5,7 +5,7 @@ on:
     types: [published]
   workflow_dispatch: {}
 
-name: demo-website
+name: aagi-website
 
 jobs:
   demo-page:
@@ -50,6 +50,11 @@ jobs:
         with:
           version: "release"
           tinytex: true # required for PDF reports
+
+      - name: Add extension directly into demos
+        working-directory: ./
+        run: |
+          quarto add AAGI-AUS/AAGIQuarto --no-prompt
 
       - name: Publish to GitHub Pages (and render)
         uses: quarto-dev/quarto-actions/publish@v2
