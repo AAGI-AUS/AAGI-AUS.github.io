@@ -4,6 +4,9 @@ project:
     - assets/*
 
 website:
+  navbar:
+    logo: _extensions/AAGI-AUS/AAGIQuarto/assets/logos/aagi-logo.png
+  favicon: _extensions/AAGI-AUS/AAGIQuarto/assets/logos/favicon.ico
   title: "AAGI - Analytics for the Australian Grains Industry"
   reader-mode: true
   repo-url: https://github.com/AAGI-AUS/AAGI-AUS.github.io
