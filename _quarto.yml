@@ -14,7 +14,7 @@ website:
   margin-header: |
     ![](docs/_extensions/AAGI-AUS/aagi/assets/aagi-logo.svg)
   body-footer: |
-    ![](docs/_extensions/AAGI-AUS/aagi/assets/aagi-logo.svg/Partners.svg)
+    ![](docs/Partners.svg)
   sidebar:
     style: "floating"
     search: true
