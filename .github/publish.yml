@@ -24,9 +24,9 @@ jobs:
       - name: Check out
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 0 # recommended for accurate last-modified/version metadata
 
-      # R for knitr engine (if you use R in QMDs)
+      # R for knitr-based QMDs (keep if you use R; otherwise you can remove these two steps)
       - name: Setup R
         uses: r-lib/actions/setup-r@v2
 
@@ -40,7 +40,7 @@ jobs:
             any::xml2
             any::ggplot2
 
-      # Optional fonts (only if you really need Arial on the runner)
+      # Optional: fonts (only if you really need Arial at render time)
       - name: Install ms-corefonts (optional)
         env:
           DEBIAN_FRONTEND: noninteractive
@@ -55,13 +55,13 @@ jobs:
         uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: release
-          tinytex: true # only needed if you render PDFs
+          tinytex: true # needed only if your build renders PDFs
 
-      # (Optional) install a Quarto extension into this project
+      # Optional: add/refresh your Quarto extension into the root project
       - name: Add Quarto extension
         run: quarto add AAGI-AUS/AAGIQuarto --no-prompt
 
-      - name: Render site
+      - name: Render site (project at repo root)
         run: |
           quarto render .
           test -d "_site" && ls -la _site || (echo "ERROR: _site not found" && exit 1)
@@ -72,7 +72,6 @@ jobs:
           path: _site
 
   deploy:
-    # Only run after a successful build upload
     needs: build
     runs-on: ubuntu-latest
     environment:
