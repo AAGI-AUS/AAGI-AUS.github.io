@@ -12,9 +12,9 @@ website:
   repo-url: https://github.com/AAGI-AUS/AAGI-AUS.github.io
   repo-actions: [edit, issue]
   margin-header: |
-    ![](/docs/_extensions/AAGI-AUS/AAGIQuarto/assets/logos/aagi-logo.svg)
+    ![](_extensions/AAGI-AUS/AAGIQuarto/assets/logos/aagi-logo.svg)
   body-footer: |
-    ![](/docs/_extensions/AAGI-AUS/AAGIQuarto/assets/logos/aagi-logo.svg/Partners.svg)
+    ![](_extensions/AAGI-AUS/AAGIQuarto/assets/logos/aagi-logo.svg/Partners.svg)
   sidebar:
     style: "floating"
     search: true
